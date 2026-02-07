@@ -1,36 +1,68 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portfolio App
 
-## Getting Started
+Dynamic portfolio website built with Next.js, MongoDB, and NextAuth credentials auth. Includes an admin dashboard for managing content, projects, and uploads.
 
-First, run the development server:
+## Requirements
+
+- Node.js 20+
+- Docker (for production-like runs with MongoDB)
+
+## Environment
+
+Copy and edit the example env file for local runs:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+copy .env.example .env
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Key variables:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- `MONGODB_URI`
+- `NEXTAUTH_SECRET`
+- `ADMIN_EMAIL`
+- `ADMIN_PASSWORD`
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Run With Docker (Recommended)
 
-## Learn More
+This starts the app + MongoDB with persistent storage for uploads and database data.
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+docker compose up --build
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Open:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- App: http://localhost:3000
+- Admin: http://localhost:3000/admin/login
 
-## Deploy on Vercel
+## Run Locally (Node)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Start MongoDB separately (Docker or local install), then:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npm install
+npm run dev
+```
+
+Open http://localhost:3000
+
+## Admin Setup
+
+The first login seeds the admin user using:
+
+- `ADMIN_EMAIL`
+- `ADMIN_PASSWORD`
+
+Go to http://localhost:3000/admin/login, sign in, then edit content under:
+
+- `/admin/site`
+- `/admin/projects`
+
+Uploads (photo, resume, screenshots) are stored in `public/uploads` and persisted when using Docker volumes.
+
+## Build & Start (Production)
+
+```bash
+npm run build
+npm run start
+```
